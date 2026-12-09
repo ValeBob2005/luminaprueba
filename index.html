@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lúmina Taller | Piezas hechas a mano</title>
+  <meta name="description" content="Lúmina Taller: piezas hechas a mano y personalizadas. Mira el catálogo y pide por WhatsApp.">
+  <meta name="theme-color" content="#526D82">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="nav" id="nav">
+    <div class="contenedor nav-inner">
+      <a href="#inicio" class="marca">
+        <span class="marca-logo">
+          <span aria-hidden="true">L</span>
+          <!-- Pon tu logo en assets/images/logo.png. Si no existe, se ve la "L". -->
+          <img src="assets/images/logo.png" alt="" onerror="this.remove()">
+        </span>
+        <span class="marca-nombre" data-config="marca">Lúmina Taller</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="btn-carrito" id="abrir-carrito" aria-label="Abrir tu pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+        <span class="btn-carrito-txt">Tu pedido</span>
+        <span class="badge" id="badge-carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-fondo" aria-hidden="true">
+        <span class="blob blob-azul"></span>
+        <span class="blob blob-rosa"></span>
+        <span class="blob blob-miel"></span>
+      </div>
+
+      <div class="contenedor hero-grid">
+        <div class="hero-texto reveal">
+          <p class="kicker">Hecho a mano · Personalizado</p>
+          <h1><span data-config="marca">Lúmina Taller</span></h1>
+          <p class="hero-lead">
+            Piezas creadas con calma, buenos materiales y detalles que cuentan tu historia.
+            Elige tus favoritas, arma tu pedido y confírmalo por WhatsApp en un minuto.
+          </p>
+          <div class="hero-acciones">
+            <a href="#catalogo" class="btn btn-miel">
+              Ver catálogo
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#" class="btn btn-ghost" data-wa="Hola Lúmina Taller, quiero personalizar un producto">Personalizar algo</a>
+          </div>
+          <ul class="hero-datos">
+            <li><strong>100%</strong> hecho a mano</li>
+            <li><strong>Envíos</strong> a todo el país</li>
+          </ul>
+        </div>
+
+        <div class="hero-collage reveal" id="hero-collage" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS ============ -->
+    <section class="contenedor beneficios">
+      <div class="beneficio reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        <div><strong>Envíos</strong><span data-config="entregas">Envíos a todo el país</span></div>
+      </div>
+      <div class="beneficio reveal" style="--d:80ms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+        <div><strong>Pagos fáciles</strong><span>Nequi, Daviplata o transferencia</span></div>
+      </div>
+      <div class="beneficio reveal" style="--d:160ms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <div><strong>Hecho a mano</strong><span>Cada pieza es única</span></div>
+      </div>
+      <div class="beneficio reveal" style="--d:240ms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-1 11-11-3-3L5 16l-1 4Z"/><path d="m14 6 3 3"/></svg>
+        <div><strong>Personalizable</strong><span>Nombres, frases y colores</span></div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="contenedor catalogo" id="catalogo">
+      <div class="catalogo-cabecera">
+        <div>
+          <p class="kicker">Catálogo</p>
+          <h2>Explora la colección</h2>
+          <p class="contador" id="contador" aria-live="polite"></p>
+        </div>
+
+        <div class="controles">
+          <label class="buscador">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="buscar" placeholder="Buscar producto…" aria-label="Buscar producto">
+          </label>
+          <div class="select-wrap">
+            <select id="ordenar" aria-label="Ordenar productos">
+              <option value="destacados">Destacados</option>
+              <option value="menor-precio">Menor precio</option>
+              <option value="mayor-precio">Mayor precio</option>
+              <option value="nombre">Nombre (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+
+      <div class="productos" id="productos"></div>
+
+      <div class="vacio" id="sin-resultados" hidden>
+        <p>No encontramos productos con esa búsqueda.</p>
+        <button class="btn btn-ghost btn-sm" id="limpiar-filtros">Ver todo</button>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO PEDIR ============ -->
+    <section class="contenedor como-pedir" id="como-pedir">
+      <div class="seccion-titulo reveal">
+        <p class="kicker">Así de fácil</p>
+        <h2>Cómo hacer tu pedido</h2>
+      </div>
+      <ol class="pasos">
+        <!-- Paso 1: prendas que se balancean en el gancho -->
+        <li class="paso reveal">
+          <div class="escena escena-prenda" aria-hidden="true">
+            <span class="barra"></span>
+            <svg class="percha p1" viewBox="0 0 80 90"><path class="gancho" d="M40 4a6 6 0 1 1 6 6c-3 0-6 2-6 5v3"/><path class="cuerpo" d="M28 22 40 18l12 4 14 8-6 12-8-4v40H28V38l-8 4-6-12z"/></svg>
+            <svg class="percha p2" viewBox="0 0 80 90"><path class="gancho" d="M40 4a6 6 0 1 1 6 6c-3 0-6 2-6 5v3"/><path class="cuerpo" d="M28 22 40 18l12 4 14 8-6 12-8-4v40H28V38l-8 4-6-12z"/></svg>
+            <svg class="percha p3" viewBox="0 0 80 90"><path class="gancho" d="M40 4a6 6 0 1 1 6 6c-3 0-6 2-6 5v3"/><path class="cuerpo" d="M28 22 40 18l12 4 14 8-6 12-8-4v40H28V38l-8 4-6-12z"/></svg>
+            <span class="brillo-elegida">♥</span>
+          </div>
+          <span class="paso-num">1</span>
+          <h3>Escoge tu prenda</h3>
+          <p>Mira el catálogo, filtra por categoría y abre la vista rápida de lo que te guste.</p>
+        </li>
+
+        <!-- Paso 2: el selector recorre las tallas y "toca" la M -->
+        <li class="paso reveal" style="--d:120ms">
+          <div class="escena escena-talla" aria-hidden="true">
+            <div class="fila-tallas">
+              <span>S</span><span class="t-m">M</span><span>L</span><span>XL</span>
+              <i class="selector"></i>
+            </div>
+            <svg class="dedo" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5l4.5.8a2 2 0 0 1 1.6 2.3L17 19a2 2 0 0 1-2 1.6h-4.3a2 2 0 0 1-1.6-.8L6 16a1.5 1.5 0 0 1 2.2-2L9 15"/></svg>
+          </div>
+          <span class="paso-num">2</span>
+          <h3>Selecciona tu talla</h3>
+          <p>Toca tu talla debajo de la prenda. Sin talla no se agrega, así no hay errores.</p>
+        </li>
+
+        <!-- Paso 3: la prenda cae en la bolsa y sale el mensaje de WhatsApp -->
+        <li class="paso reveal" style="--d:240ms">
+          <div class="escena escena-pedido" aria-hidden="true">
+            <svg class="mini-prenda" viewBox="0 0 80 90"><path d="M28 22 40 18l12 4 14 8-6 12-8-4v40H28V38l-8 4-6-12z"/></svg>
+            <svg class="bolsa" viewBox="0 0 24 24"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+            <span class="contador-bolsa">1</span>
+            <span class="burbuja">¡Pedido enviado! ✓</span>
+          </div>
+          <span class="paso-num">3</span>
+          <h3>Agrega al carrito y pide</h3>
+          <p>Revisa tu pedido y toca "Pedir por WhatsApp". Te llega listo con tallas y total.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="pie" id="contacto">
+    <div class="contenedor pie-grid">
+      <div>
+        <p class="pie-marca" data-config="marca">Lúmina Taller</p>
+        <p>Piezas hechas a mano con calidez, detalle y materiales nobles.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p data-config="ciudad">Colombia</p>
+        <p data-config="entregas">Envíos a todo el país</p>
+        <a href="#" data-wa="Hola Lúmina Taller">Escríbenos por WhatsApp</a>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <a href="#" data-ig target="_blank" rel="noopener">Instagram</a>
+        <a href="#" data-wa="Hola Lúmina Taller">WhatsApp</a>
+      </div>
+    </div>
+    <p class="contenedor pie-legal">© <span id="anio"></span> <span data-config="marca">Lúmina Taller</span>. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ============ CARRITO (panel lateral) ============ -->
+  <div class="capa" id="capa" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true">
+    <div class="drawer-cabecera">
+      <div>
+        <p class="kicker">Tu pedido</p>
+        <h2>Carrito</h2>
+      </div>
+      <button class="icono-btn" id="cerrar-carrito" aria-label="Cerrar pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <ul class="lista-carrito" id="lista-carrito"></ul>
+
+    <div class="drawer-pie">
+      <div class="resumen">
+        <span>Total</span>
+        <strong id="total">$0</strong>
+      </div>
+      <p class="nota-pagos">Pagos: <span data-config="pagos">Nequi, Daviplata o transferencia</span>.</p>
+      <div class="drawer-botones">
+        <button class="btn btn-ghost" id="vaciar">Vaciar</button>
+        <button class="btn btn-miel" id="pedir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12Z"/></svg>
+          Pedir por WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ VISTA RÁPIDA ============ -->
+  <dialog class="modal" id="modal">
+    <button class="icono-btn modal-cerrar" id="cerrar-modal" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="modal-cuerpo" id="modal-cuerpo"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <a class="whatsapp-flotante" href="#" data-wa="Hola Lúmina Taller" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12Z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5Z"/></svg>
+  </a>
+
+  <script src="config.js"></script>
+  <script src="productos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
