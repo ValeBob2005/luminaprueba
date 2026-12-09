@@ -32,7 +32,7 @@ const PRODUCTOS = [
     categoria: "Niños",
     tallas: ["2", "4", "6", "8"],
     img: "assets/images/pijama-sweet-deer.jpg",
-     //agotado: true,
+     agotado: true,
   },
   {
     id: 2,
